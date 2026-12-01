@@ -1,0 +1,40 @@
+name: Gerar instalador
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Compilar o SERVER RUST MKZ
+        run: dotnet publish ServerRustMKZ.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publish
+
+      - name: Nomear o instalador
+        shell: pwsh
+        run: Copy-Item "publish/ServerRustMKZ.exe" "SERVER-RUST-MKZ-Instalador.exe"
+
+      - name: Guardar o instalador (aba Actions)
+        uses: actions/upload-artifact@v4
+        with:
+          name: SERVER-RUST-MKZ-Instalador
+          path: SERVER-RUST-MKZ-Instalador.exe
+
+      - name: Publicar na pagina de downloads (Releases)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: SERVER RUST MKZ v1.0.${{ github.run_number }}
+          body: Baixe o SERVER-RUST-MKZ-Instalador.exe abaixo e de dois cliques para instalar.
+          files: SERVER-RUST-MKZ-Instalador.exe

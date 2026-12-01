@@ -1,0 +1,27 @@
+SERVER RUST MKZ - como gerar o instalador
+==========================================
+
+1) Instale o .NET 8 SDK (so precisa fazer uma vez)
+   - Site: https://dotnet.microsoft.com/download/dotnet/8.0
+   - Baixe o "SDK" para Windows x64 e instale.
+
+2) Extraia este .zip numa pasta (ex.: Area de Trabalho\ServerRustMKZ).
+
+3) De dois cliques em "gerar-exe.bat".
+   - Na primeira vez demora alguns minutos.
+   - No fim aparece o arquivo "SERVER RUST MKZ - Instalador.exe".
+
+4) De dois cliques no "SERVER RUST MKZ - Instalador.exe".
+   - Escolha a pasta do servidor (padrao C:\RustServerMKZ) e clique em Instalar.
+   - Ele cria o atalho "SERVER RUST MKZ" na Area de Trabalho e no Menu Iniciar.
+
+5) Abra o SERVER RUST MKZ pelo atalho.
+   - Na primeira vez ele pergunta se quer baixar o servidor (cerca de 10 GB).
+   - Depois e so usar o botao Ligar no Painel.
+
+O instalador gerado funciona em qualquer PC com Windows 10/11 64 bits,
+sem precisar instalar o .NET (ele ja vai dentro do .exe).
+
+Se o Windows mostrar "O Windows protegeu o computador" (SmartScreen),
+clique em "Mais informacoes" > "Executar assim mesmo". Isso acontece
+porque o programa nao tem assinatura digital paga.
